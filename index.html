@@ -7,5 +7,5 @@ a{display:inline-block;margin-top:16px;background:#1d3a6e;color:#fff;padding:12p
 <p id="m">Abrindo a demonstração…</p><a id="l" href="#">Abrir a demonstração</a>
 <p style="font-size:13px;color:#64748b;margin-top:18px">Se não abrir, a demonstração está desligada no momento.</p></main>
 <script>
-fetch('destino.txt?'+Date.now()).then(r=>r.text()).then(u=>{u=u.trim();if(/^https:\/\/[a-z0-9.-]+(\.lhr\.life|\.serveousercontent\.com)$/.test(u)){document.getElementById('l').href=u;location.replace(u)}else{document.getElementById('m').textContent='Demonstração desligada no momento.'}})
+fetch('https://api.github.com/repos/vitorcastro013/tecnoterra-demo/contents/destino.txt',{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch('destino.txt?'+Date.now()).then(r=>r.text())).then(u=>{u=u.trim();if(/^https:\/\/[a-z0-9.-]+(\.lhr\.life|\.serveousercontent\.com)$/.test(u)){document.getElementById('l').href=u;location.replace(u)}else{document.getElementById('m').textContent='Demonstração desligada no momento.'}})
 </script></body></html>
