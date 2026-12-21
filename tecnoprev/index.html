@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>TecnoPrev · demonstração</title>
+<style>body{font-family:system-ui,sans-serif;background:#f5f6f8;color:#1e293b;display:grid;place-items:center;min-height:100vh;margin:0}
+main{background:#fff;padding:32px 36px;border-radius:14px;box-shadow:0 2px 18px #0001;max-width:420px;text-align:center}
+a{display:inline-block;margin-top:16px;background:#1d3a6e;color:#fff;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:600}</style>
+</head><body><main><h1 style="font-size:22px">TecnoPrev · demonstração</h1>
+<p id="m">Abrindo a demonstração…</p><a id="l" href="#">Abrir a demonstração</a>
+<p style="font-size:13px;color:#64748b;margin-top:18px">Se não abrir, a demonstração está desligada no momento.</p></main>
+<script>
+fetch('https://api.github.com/repos/vitorcastro013/tecnoterra-demo/contents/tecnoprev/destino.txt',{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch('destino.txt?'+Date.now()).then(r=>r.text())).then(u=>{u=u.trim();if(/^https:\/\/[a-z0-9.-]+(\.lhr\.life|\.serveousercontent\.com)$/.test(u)){document.getElementById('l').href=u;location.replace(u)}else{document.getElementById('m').textContent='Demonstração desligada no momento.'}})
+</script></body></html>
